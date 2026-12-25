@@ -184,12 +184,22 @@ async function ask(question) {
   }
 }
 
+/** Finds the key in Otari's sample command too, which its Copy button gives. */
+function readKey(pasted) {
+  const [key, next] = pasted.match(/otk_[\w-]+(.?)/u) ?? [];
+  // Dots or an ellipsis mean that part of the key is hidden.
+  return key && !/[•*…]/u.test(next ?? "") ? key.replace(/[^\w-]$/u, "") : "";
+}
+
 /** The key lives only in this module, and goes only to the Otari router. */
 function useKey(next) {
   key = next;
   engine = undefined;
   $("key").value = "";
   $("key-problem").textContent = "";
+  $("key-state").textContent = key
+    ? "Your key is in use. The box is empty because the key stays hidden. Ask a question above."
+    : "";
   $("forget").hidden = !key;
   $("asker").textContent = key
     ? "the association's assistant, on a hosted model at Otari"
@@ -204,11 +214,11 @@ $("ask").addEventListener("submit", (event) => {
 $("settings").addEventListener("submit", (event) => {
   event.preventDefault();
   if (busy) return;
-  const next = $("key").value.trim();
-  if (next.startsWith(keyPrefix)) useKey(next);
+  const next = readKey($("key").value);
+  if (next) useKey(next);
   else
     $("key-problem").textContent =
-      `Enter an Otari key. It begins with ${keyPrefix}`;
+      `Paste a whole Otari key. It begins with ${keyPrefix}`;
 });
 $("forget").addEventListener("click", () => useKey(""));
 
