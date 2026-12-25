@@ -37,7 +37,9 @@
             required
             data-agent-check="input"
           />
-          <button type="submit" data-agent-check="send">Ask the shop</button>
+          <button type="submit" data-agent-check="send" disabled>
+            Ask the shop
+          </button>
         </div>
       </form>
       <ul id="examples" class="choices" aria-label="Example questions"></ul>
@@ -62,7 +64,9 @@
               aria-describedby="key-help key-problem"
               data-agent-check="key"
             />
-            <button type="submit" data-agent-check="key-save">Use Otari</button>
+            <button type="submit" data-agent-check="key-save" disabled>
+              Use Otari
+            </button>
             <button type="button" id="forget" hidden>Stop using Otari</button>
           </div>
           <p id="key-problem" class="problem"></p>

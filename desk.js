@@ -215,3 +215,5 @@ $("forget").addEventListener("click", () => useKey(""));
 $("shop").textContent = shop.name;
 $("shop-page").href = shop.page;
 $("examples").replaceChildren(...choices(examples));
+// The page's buttons start disabled, so that nothing is submitted before now.
+setBusy(false);
