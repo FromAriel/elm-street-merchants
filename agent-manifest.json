@@ -1,0 +1,26 @@
+{
+  "brand": "Elm Street Merchants",
+  "networks": [
+    {
+      "name": "desk",
+      "front_man": "desk_assistant",
+      "hocon": "./desk.network.json",
+      "description": "Asks member shops' own agents about their sales.",
+      "sample_queries": [
+        "Which category earned the most last quarter?",
+        "Rank the regions by units sold this year."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": ["https://fromariel.github.io"],
+  "peer_policy": {
+    "mode": "closed",
+    "note": "Calls only the member shops in allowed_peers, after the visitor agrees."
+  },
+  "deployment": { "mode": "static", "self_contained_runtime": true }
+}

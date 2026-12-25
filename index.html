@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A merchants' association desk that asks a member shop's own agent about its sales."
+    />
+    <title>Elm Street Merchants: member sales desk</title>
+    <link rel="agent-manifest" href="./agent-manifest.json" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./desk.css" />
+    <script type="module" src="./desk.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <p>Elm Street Merchants</p>
+    </header>
+    <main>
+      <h1>Ask a member shop how trade is going</h1>
+      <p class="lede">
+        The shop has its own agent, which knows how to look up its sales. This
+        desk only passes on your question and gets back the answer.
+      </p>
+
+      <form id="ask">
+        <label for="question"
+          >Question for <span id="shop">the shop</span></label
+        >
+        <div class="field">
+          <input
+            id="question"
+            name="question"
+            autocomplete="off"
+            maxlength="140"
+            required
+            data-agent-check="input"
+          />
+          <button type="submit" data-agent-check="send">Ask the shop</button>
+        </div>
+      </form>
+      <ul id="examples" class="choices" aria-label="Example questions"></ul>
+
+      <details class="model">
+        <summary>
+          Asked by <span id="asker">this page, with no AI model</span>
+        </summary>
+        <form id="settings" autocomplete="off">
+          <p id="key-help">
+            With an Otari key, an AI model runs the association's assistant, and
+            that assistant asks the shop's agent. Your question and the answer
+            then go to Otari. The key stays in memory until you reload.
+          </p>
+          <label for="key">Otari API key (optional)</label>
+          <div class="field">
+            <input
+              id="key"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="key-help key-problem"
+              data-agent-check="key"
+            />
+            <button type="submit" data-agent-check="key-save">Use Otari</button>
+            <button type="button" id="forget" hidden>Stop using Otari</button>
+          </div>
+          <p id="key-problem" class="problem"></p>
+        </form>
+      </details>
+
+      <section id="reply" aria-live="polite" hidden>
+        <h2 id="asked" tabindex="-1"></h2>
+        <p id="answer"></p>
+        <ul id="suggestions" class="choices"></ul>
+        <div id="exchange" hidden>
+          <h3>What passed between the two sites</h3>
+          <dl>
+            <dt>The desk sent</dt>
+            <dd id="sent"></dd>
+            <dt>The shop's agent chose</dt>
+            <dd id="chosen"></dd>
+            <dt>The desk received</dt>
+            <dd id="received"></dd>
+          </dl>
+          <details>
+            <summary>The full reply from the shop</summary>
+            <pre id="raw" tabindex="0"></pre>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>
+        A demonstration. The association and the shop are invented.
+        <a id="shop-page" href="./">Visit the shop's own page</a>.
+      </p>
+    </footer>
+
+    <dialog id="consent" aria-labelledby="consent-title">
+      <h2 id="consent-title">Ask another site?</h2>
+      <p>
+        <strong id="consent-shop"></strong> (<span id="consent-host"></span>)
+        will get this question:
+      </p>
+      <blockquote id="consent-text"></blockquote>
+      <form method="dialog">
+        <button value="allow">Ask once</button>
+        <button value="always">Always allow this shop</button>
+        <button value="decline" class="quiet">Don't ask</button>
+      </form>
+    </dialog>
+    <noscript>This desk needs JavaScript to reach the shop's agent.</noscript>
+  </body>
+</html>
